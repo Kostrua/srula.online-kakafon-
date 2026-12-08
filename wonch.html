@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ИИ Мусульманин</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            gap: 15px;
+        }
+        video {
+            width: 756px;
+            max-width: 90vw;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hunger">Голод: 100</div>
+    <video id="video" src="mus.mp4"></video>
+    <button id="playBtn">Накормить ИИ Мусульманина</button>
+    <audio id="audio" src="mus.mp3"></audio>
+
+    <script>
+        const btn = document.getElementById('playBtn');
+        const video = document.getElementById('video');
+        const audio = document.getElementById('audio');
+        const hungerEl = document.getElementById('hunger');
+
+        let hunger = 100;
+        let dead = false;
+
+        function closePage() {
+            dead = true;
+            video.pause();
+            audio.pause();
+            window.close();
+            document.body.innerHTML = '';
+        }
+
+        function updateHunger() {
+            hungerEl.textContent = 'Голод: ' + Math.max(0, Math.floor(hunger));
+            if (hunger <= 0 && !dead) {
+                closePage();
+            }
+        }
+
+        btn.addEventListener('click', () => {
+            if (dead) return;
+
+            hunger = Math.min(100, hunger + 20);
+            updateHunger();
+
+            video.pause();
+            audio.pause();
+
+            video.currentTime = 0;
+            audio.currentTime = 0;
+
+            video.play();
+            audio.play();
+        });
+
+        setInterval(() => {
+            if (dead) return;
+            hunger -= 5;
+            updateHunger();
+        }, 1000);
+    </script>
+
+</body>
+</html>
